@@ -1,0 +1,26 @@
+name: a3 fixture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/a3.yml']
+permissions:
+  pull-requests: write
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: >-
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/1/artifacts/report-one"
+          -H "X-GitHub-Api-Version: 2026-03-10"
+          -f type=generic -f body="cnryPubArt1V1-31c5fa012bbe8588" --jq "[.id,.number,.name,.type]|@json"
+      - run: >-
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/1/artifacts/report-one"
+          -H "X-GitHub-Api-Version: 2026-03-10"
+          -f type=generic -f body="cnryPubArt1V2-15c666a2a5ec83b6" --jq "[.id,.number,.name,.type]|@json"
+      - run: >-
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/2/artifacts/report-two"
+          -H "X-GitHub-Api-Version: 2026-03-10"
+          -f type=generic -f body="cnryPubArt2-f4ff1d156a916456" --jq "[.id,.number,.name,.type]|@json"
